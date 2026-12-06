@@ -1,42 +1,42 @@
 {
   "branch": "master",
-  "tag_name": "0.66.0-master-f7c976c8e",
+  "tag_name": "0.66.0-master-8c67f7a9e",
   "assets": [
     {
-      "name": "crown-0.66.0-master-f7c976c8e-linux-x64.AppImage",
+      "name": "crown-0.66.0-master-8c67f7a9e-linux-x64.AppImage",
       "version": "0.66.0",
-      "commit": "f7c976c8ee69349b23d490447a046dd14a8647be",
+      "commit": "8c67f7a9e873fcb69c505df7649f95a4e5f33fe2",
       "os": "linux",
       "architecture": "x64",
       "size": 131664376,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1DUV2iOlQaqfAwozwonQ2LHRLQ9aL8vVG"
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1l42FyEJFEc1OWNV9tS58LXmmUw0U9DwT"
     },
     {
-      "name": "crown-0.66.0-master-f7c976c8e-linux-x64.tar.gz",
+      "name": "crown-0.66.0-master-8c67f7a9e-linux-x64.tar.gz",
       "version": "0.66.0",
-      "commit": "f7c976c8ee69349b23d490447a046dd14a8647be",
+      "commit": "8c67f7a9e873fcb69c505df7649f95a4e5f33fe2",
       "os": "linux",
       "architecture": "x64",
-      "size": 116769775,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1mGJGX2WlL-eF_FvFuMyXWeWNcd71niww"
+      "size": 116769784,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1nTtzIvaROR5Ie7DZUzkzMVkbeOhY0_Eo"
     },
     {
-      "name": "crown-0.66.0-master-f7c976c8e-windows-x64.zip",
+      "name": "crown-0.66.0-master-8c67f7a9e-windows-x64.zip",
       "version": "0.66.0",
-      "commit": "f7c976c8ee69349b23d490447a046dd14a8647be",
+      "commit": "8c67f7a9e873fcb69c505df7649f95a4e5f33fe2",
       "os": "windows",
       "architecture": "x64",
-      "size": 124712133,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1uazdD8oJg91ckgq47UEG5nIPSvNygVgA"
+      "size": 124711656,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1EWVuZWP7Wez_Q_xwkSkSExNYPFl-lq-h"
     },
     {
-      "name": "crown-0.66.0-master-f7c976c8e.sha256",
+      "name": "crown-0.66.0-master-8c67f7a9e.sha256",
       "version": "0.66.0",
-      "commit": "f7c976c8ee69349b23d490447a046dd14a8647be",
+      "commit": "8c67f7a9e873fcb69c505df7649f95a4e5f33fe2",
       "os": null,
       "architecture": null,
       "size": 340,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1RNtj1_wevlnZVEpSUXu8eJPCiFHGrHqi"
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1mWF2NMf8U6tAc1rze8DDsyqpqu-xfew4"
     }
   ]
 }
