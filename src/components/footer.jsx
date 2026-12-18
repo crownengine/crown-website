@@ -157,7 +157,7 @@ export default function Footer() {
           <div className="w-1/2 md:w-1/4">
             <h2 className={sectionHeadingClass}>Follow Crown</h2>
             <nav className="mb-2">
-              <div className="flex flex-row text-[1.5rem] text-ink">
+              <div className="flex flex-wrap gap-3 text-[1.5rem] text-ink">
                 <a
                   className="hover:text-ink"
                   rel="noreferrer"
@@ -165,7 +165,7 @@ export default function Footer() {
                   href="https://github.com/crownengine/crown/"
                   title="Crown Official GitHub page"
                 >
-                  <FaGithub className="mr-3" aria-label="GitHub" />
+                  <FaGithub aria-label="GitHub" />
                 </a>
                 <a
                   className="hover:text-ink"
@@ -174,7 +174,7 @@ export default function Footer() {
                   href="https://discord.gg/invite/CeXVWCT"
                   title="Join Crown on Discord"
                 >
-                  <FaDiscord className="mr-3" aria-label="Discord" />
+                  <FaDiscord aria-label="Discord" />
                 </a>
                 <a
                   className="hover:text-ink"
@@ -183,7 +183,7 @@ export default function Footer() {
                   href="https://www.twitter.com/crown_engine"
                   title="Follow Crown on X"
                 >
-                  <FaXTwitter className="mr-3" aria-label="X" />
+                  <FaXTwitter aria-label="X" />
                 </a>
                 <a
                   className="hover:text-ink"
@@ -192,7 +192,7 @@ export default function Footer() {
                   href="https://www.linkedin.com/company/crownengine"
                   title="Follow Crown on LinkedIn"
                 >
-                  <FaLinkedin className="mr-3" aria-label="LinkedIn" />
+                  <FaLinkedin aria-label="LinkedIn" />
                 </a>
                 <a
                   className="hover:text-ink"
@@ -201,7 +201,7 @@ export default function Footer() {
                   href="https://mastodon.gamedev.place/@crownengine"
                   title="Follow Crown on Mastodon"
                 >
-                  <FaMastodon className="mr-3" aria-label="Mastodon" />
+                  <FaMastodon aria-label="Mastodon" />
                 </a>
                 <a
                   className="hover:text-ink"
@@ -210,7 +210,7 @@ export default function Footer() {
                   href="https://bsky.app/profile/crownengine.org"
                   title="Follow Crown on Bluesky"
                 >
-                  <FaBluesky className="mr-3" aria-label="Bluesky" />
+                  <FaBluesky aria-label="Bluesky" />
                 </a>
               </div>
             </nav>

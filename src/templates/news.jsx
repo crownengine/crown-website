@@ -45,7 +45,7 @@ export default function NewsTemplate({ data: { mdx }, children, pageContext }) {
 
   return (
     <Layout>
-      <div className="bg-deepest">
+      <div className="overflow-x-clip break-words bg-deepest">
         <Clamp>
           {/* Header */}
           <section className={titleImage

@@ -166,7 +166,7 @@ export default function About() {
                   hardware, web infrastructure, banking services, and other essential operating
                   costs.
                 </p>
-                <Link className="button button-primary mt-7" to="/fund">
+                <Link className="button button-primary mt-7 whitespace-normal text-center" to="/fund">
                   Join the Development Fund
                 </Link>
               </div>

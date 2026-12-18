@@ -33,7 +33,7 @@ const imageClassName =
 
 export default function Features() {
   return (
-    <section className="bg-deepest py-24">
+    <section className="overflow-x-clip bg-deepest py-24">
       <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-8 lg:px-20">
         <div className="space-y-32 md:space-y-40">
           <Feature
