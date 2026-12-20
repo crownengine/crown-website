@@ -66,7 +66,7 @@ export default function Home({ data }) {
 
         <section className="mb-16 px-4" aria-labelledby="playable-demos">
           <h2 id="playable-demos" className="mb-6 text-title font-bold text-ink">
-            <Link to="/play">Playable Demos</Link>
+            <Link to="/play">Demos</Link>
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
             {demos.map(({ title, href, src, alt }) => (
@@ -82,12 +82,9 @@ export default function Home({ data }) {
                   loading="lazy"
                   className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-deepest via-transparent to-transparent p-6">
-                  <h3 className="text-title font-bold">{title}</h3>
-                  <span className="flex items-center gap-2 font-bold">
-                    <FaPlay aria-hidden="true" /> Play
-                  </span>
-                </div>
+                <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full border-2 border-inverse bg-deepest/40">
+                  <FaPlay className="ml-1 size-7" aria-hidden="true" />
+                </span>
               </a>
             ))}
           </div>
