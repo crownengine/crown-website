@@ -4,7 +4,7 @@ export default function HeroImage({
   title = "Headline",
   subtitle = "Subtitle",
   src = "/play/physics.jpg",
-  alt = "An image",
+  alt = title,
   heightClass = "h-96",
 }) {
   return (

@@ -56,7 +56,11 @@ export default function NewsTemplate({ data: { mdx }, children, pageContext }) {
           }>
             {titleImage && (
               <>
-                <GatsbyImage image={titleImage} alt="" className="!absolute inset-y-0 left-1/2 -z-20 h-full w-screen -translate-x-1/2" />
+                <GatsbyImage
+                  image={titleImage}
+                  alt={mdx.frontmatter.image_alt || mdx.frontmatter.title}
+                  className="!absolute inset-y-0 left-1/2 -z-20 h-full w-screen -translate-x-1/2"
+                />
                 <div className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-gradient-to-t from-deepest via-deepest/30 to-deepest/50" />
               </>
             )}
@@ -109,6 +113,7 @@ export const query = graphql`
         title
         showcase
         title_image
+        image_alt
         date(formatString: "MMMM DD, YYYY")
         image {
           childImageSharp {

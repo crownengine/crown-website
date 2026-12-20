@@ -10,8 +10,7 @@ export default function NotFoundPage() {
       <Clamp>
         <section className="py-8 px-4 text-center">
           <div className="max-w-auto md:max-w-lg mx-auto">
-            <img className="mb-8" src="placeholders-2-0/pictures/error.svg" alt="" />
-            <h1 className="text-display mb-2 font-semibold">Page not found</h1>
+            <h1 className="text-display mt-8 mb-2 font-semibold">Page not found</h1>
             <p className="mb-6 text-muted">You just hit a route that doesn't exist.</p>
             <div>
               <Link className="px-4 text-brand hover:underline" to="/">

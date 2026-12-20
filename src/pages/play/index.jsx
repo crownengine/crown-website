@@ -3,6 +3,7 @@ import Clamp from "../../components/clamp"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
 import HeroImage from "../../components/hero-image.jsx"
+import { demos } from "../../data/demos"
 
 export default function Play() {
   return (
@@ -17,30 +18,14 @@ export default function Play() {
               Play a selection of interactive demos in-browser.
             </p>
 
-            <a href="https://play.crownengine.org/physics" data-nosnippet>
-              <HeroImage
-                {...{
-                  src: "/play/physics.jpg",
-                  title: "Physics",
-                  subtitle:
-                    "First/third-person controls, kinematic platforms, slopes, stairs, triggers, raycasts and more.",
-                  heightClass: "h-96",
-                }}
-              />
-            </a>
-            <p className="mb-32" />
-            <a href="https://play.crownengine.org/vehicle" data-nosnippet>
-              <HeroImage
-                {...{
-                  src: "/play/vehicle.jpg",
-                  title: "Vehicle",
-                  subtitle:
-                    "Vehicle physics with dynamic objects.",
-                  heightClass: "h-96",
-                }}
-              />
-            </a>
-            <p className="mb-32" />
+            {demos.map(({ href, ...demo }) => (
+              <React.Fragment key={href}>
+                <a href={href} data-nosnippet>
+                  <HeroImage {...demo} />
+                </a>
+                <p className="mb-32" />
+              </React.Fragment>
+            ))}
           </section>
         </Clamp>
       </div>

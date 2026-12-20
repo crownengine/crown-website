@@ -5,6 +5,7 @@ import Layout from "../components/layout"
 import NewsList from "../components/news-list"
 import Clamp from "../components/clamp.jsx"
 import Seo from "../components/seo"
+import { demos } from "../data/demos"
 import { graphql, Link } from "gatsby"
 import { FaPlay, FaSquareRss } from "react-icons/fa6"
 
@@ -68,30 +69,27 @@ export default function Home({ data }) {
             <Link to="/play">Playable Demos</Link>
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
-            {["Physics", "Vehicle"].map(title => {
-              const slug = title.toLowerCase()
-              return (
-                <a
-                  key={slug}
-                  href={`https://play.crownengine.org/${slug}`}
-                  className="group relative block aspect-video overflow-hidden rounded-widget bg-deepest text-inverse"
-                  aria-label={`Play the ${title} demo in your browser`}
-                >
-                  <img
-                    src={`/play/${slug}.jpg`}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-deepest via-transparent to-transparent p-6">
-                    <h3 className="text-title font-bold">{title}</h3>
-                    <span className="flex items-center gap-2 font-bold">
-                      <FaPlay aria-hidden="true" /> Play
-                    </span>
-                  </div>
-                </a>
-              )
-            })}
+            {demos.map(({ title, href, src, alt }) => (
+              <a
+                key={href}
+                href={href}
+                className="group relative block aspect-video overflow-hidden rounded-widget bg-deepest text-inverse"
+                aria-label={`Play the ${title} demo in your browser`}
+              >
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-deepest via-transparent to-transparent p-6">
+                  <h3 className="text-title font-bold">{title}</h3>
+                  <span className="flex items-center gap-2 font-bold">
+                    <FaPlay aria-hidden="true" /> Play
+                  </span>
+                </div>
+              </a>
+            ))}
           </div>
         </section>
 
