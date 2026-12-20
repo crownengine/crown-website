@@ -6,12 +6,15 @@ import NewsList from "../components/news-list"
 import Clamp from "../components/clamp.jsx"
 import Seo from "../components/seo"
 import { graphql, Link } from "gatsby"
-import { FaSquareRss } from "react-icons/fa6"
+import { FaPlay, FaSquareRss } from "react-icons/fa6"
+
+const description =
+  "A high-performance, cross-platform game engine designed for fast iteration, creative freedom and complete control."
 
 export default function Home({ data }) {
   return (
     <Layout>
-      <Cta />
+      <Cta description={description} />
       <Clamp>
         <section className="mb-16 px-4" aria-labelledby="latest-news">
           <h2 className="group mb-6 flex text-title font-bold text-ink">
@@ -57,6 +60,38 @@ export default function Home({ data }) {
                 linkClassName="block h-full"
               />
             </div>
+          </div>
+        </section>
+
+        <section className="mb-16 px-4" aria-labelledby="playable-demos">
+          <h2 id="playable-demos" className="mb-6 text-title font-bold text-ink">
+            <Link to="/play">Playable Demos</Link>
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {["Physics", "Vehicle"].map(title => {
+              const slug = title.toLowerCase()
+              return (
+                <a
+                  key={slug}
+                  href={`https://play.crownengine.org/${slug}`}
+                  className="group relative block aspect-video overflow-hidden rounded-widget bg-deepest text-inverse"
+                  aria-label={`Play the ${title} demo in your browser`}
+                >
+                  <img
+                    src={`/play/${slug}.jpg`}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-deepest via-transparent to-transparent p-6">
+                    <h3 className="text-title font-bold">{title}</h3>
+                    <span className="flex items-center gap-2 font-bold">
+                      <FaPlay aria-hidden="true" /> Play
+                    </span>
+                  </div>
+                </a>
+              )
+            })}
           </div>
         </section>
 
@@ -111,5 +146,5 @@ export const data = graphql`
 `
 
 export const Head = () => {
-  return <Seo title="A Game Engine Focused on What Matters" />
+  return <Seo title="A Game Engine Built for Fast Iteration" description={description} />
 }
