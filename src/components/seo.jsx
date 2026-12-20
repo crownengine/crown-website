@@ -55,6 +55,7 @@ export default function Seo({ description, lang = "en", meta, title, image, chil
     <>
       <html lang={lang} />
       <title>{documentTitle}</title>
+      <link rel="canonical" href={canonicalUrl} />
       <link rel="icon" href={faviconIcoUrl} />
       <link rel="icon" type="image/png" sizes="96x96" href={faviconPngUrl} />
       <link rel="icon" type="image/svg+xml" href={faviconSvgUrl} />
