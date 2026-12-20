@@ -115,13 +115,6 @@ module.exports = {
     {
       resolve: `gatsby-source-filesystem`,
       options: {
-        name: `html`,
-        path: path.join(__dirname, `src`, `data`, `html`),
-      },
-    },
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
         name: `news`,
         path: path.join(__dirname, `src`, `news`),
       },
