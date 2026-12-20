@@ -4,22 +4,16 @@
 
 ## 🚀 Get up and running
 
-1. **Install Gatsby client.**
-
-```shell
-npm install -g gatsby-cli
-```
-
-2. **Install project dependencies.**
+1. **Install project dependencies.**
 
 ```shell
 npm install
 ```
 
-3. **Start development server.**
+2. **Start the development server.**
 
 ```shell
-gatsby develop
+npm run develop
 ```
 
 ## Deploy
