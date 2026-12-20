@@ -8,75 +8,51 @@ exports.onCreateWebpackConfig = ({ actions }) => {
 
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions
-
-  // Random markdown files.
-  const markdowns = await graphql(`
+  const { data, errors } = await graphql(`
     {
-      allMarkdownRemark(limit: 1000) {
-        edges {
-          node {
-            frontmatter {
-              slug
-            }
-          }
-        }
-      }
-    }
-  `)
-
-  if (markdowns.errors) {
-    reporter.panicOnBuild(`Error while running GraphQL query.`)
-    return
-  }
-
-  markdowns.data.allMarkdownRemark.edges.forEach(({ node }) => {
-    createPage({
-      path: node.frontmatter.slug,
-      component: require.resolve(`./src/templates/markdown.jsx`),
-      context: {
-        // additional data can be passed via context
-        slug: node.frontmatter.slug,
-      },
-    })
-  })
-
-  // News.
-  const newsTemplate = require.resolve(`./src/templates/news.jsx`)
-
-  const news_query = await graphql(`
-    query {
       allMdx(sort: { frontmatter: { date: DESC } }) {
-        edges {
-          node {
-            id
-            frontmatter {
-              slug
-              title
-            }
-            internal {
-              contentFilePath
-            }
+        nodes {
+          id
+          frontmatter {
+            slug
+            title
+          }
+          internal {
+            contentFilePath
           }
         }
       }
     }
   `)
 
-  if (news_query.errors) {
-    reporter.panicOnBuild(`Error while running GraphQL query.`)
+  if (errors) {
+    reporter.panicOnBuild(`Error querying pages.`, errors)
     return
   }
 
-  const news = news_query.data.allMdx.edges
+  const markdownTemplate = require.resolve(`./src/templates/markdown.jsx`)
+  const newsTemplate = require.resolve(`./src/templates/news.jsx`)
+  const news = []
 
-  news.forEach(({ node }, index) => {
+  for (const node of data.allMdx.nodes) {
+    if (node.frontmatter.slug.startsWith("/news/")) {
+      news.push(node)
+    } else {
+      createPage({
+        path: node.frontmatter.slug,
+        component: `${markdownTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
+      })
+    }
+  }
+
+  news.forEach((node, index) => {
     createPage({
       path: node.frontmatter.slug,
       component: `${newsTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
       context: {
         id: node.id,
-        prev: index === news.length - 1 ? null : news[index + 1].node,
-        next: index === 0 ? null : news[index - 1].node,
+        prev: news[index + 1] || null,
+        next: news[index - 1] || null,
       },
     })
   })

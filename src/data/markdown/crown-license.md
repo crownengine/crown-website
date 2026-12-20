@@ -16,7 +16,7 @@ the [MIT](https://spdx.org/licenses/MIT.html) or [BSD
 [Zlib](https://spdx.org/licenses/Zlib.html) license or the [FreeType Project
 License](https://spdx.org/licenses/FTL.html).
 
-</br>
+<br />
 
 ## Your Game or Application
 
@@ -27,7 +27,7 @@ that Crown outputs) is free for you to use as you like.
 This means that Crown can be used by individuals or organizations - no matter
 how big - to make commercial games and applications without any restriction.
 
-</br>
+<br />
 
 ## License details
 

@@ -119,7 +119,10 @@ export default function Home({ data }) {
 
 export const data = graphql`
   query {
-    allMdx(sort: { frontmatter: { date: DESC } }) {
+    allMdx(
+      filter: { frontmatter: { slug: { glob: "/news/*" } } }
+      sort: { frontmatter: { date: DESC } }
+    ) {
       edges {
         node {
           id

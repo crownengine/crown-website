@@ -24,7 +24,7 @@ Daniele Bartolini
 
 Free SVG Background by <a target="_blank" href="https://bgjar.com">BGJar</a>
 
-</br>
+<br />
 
 # Website Content License
 
@@ -34,11 +34,15 @@ License](https://creativecommons.org/licenses/by-sa/4.0/) or any later version.
 Used logos, trademarks, icons, source code and Lua scripts are _excluded_ from
 CC-BY-SA.
 
-<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img
-alt="Creative Commons License" style="border-width:0"
-src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />
+<p>
+  <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+    <img alt="Creative Commons License" style={{ borderWidth: 0 }}
+      src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" />
+  </a>
+  <br />
+</p>
 
-</br>
+<br />
 
 # Privacy & Cookie Policy
 

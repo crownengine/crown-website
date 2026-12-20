@@ -120,14 +120,6 @@ module.exports = {
       },
     },
     {
-      resolve: `gatsby-transformer-remark`,
-      options: {
-        footnotes: true,
-        gfm: true,
-        plugins: [],
-      },
-    },
-    {
       resolve: `gatsby-plugin-google-gtag`,
       options: {
         trackingIds: ["G-7NCC7XKQ7H"],
@@ -169,7 +161,10 @@ module.exports = {
             },
             query: `
               {
-                allMdx(sort: { frontmatter: { date: DESC }}) {
+                allMdx(
+                  filter: { frontmatter: { slug: { glob: "/news/*" } } }
+                  sort: { frontmatter: { date: DESC } }
+                ) {
                   edges {
                     node {
                       id
@@ -216,6 +211,7 @@ module.exports = {
     {
       resolve: `gatsby-plugin-mdx`,
       options: {
+        extensions: [`.md`, `.mdx`],
         gatsbyRemarkPlugins: [
           {
             resolve: `gatsby-remark-images`,

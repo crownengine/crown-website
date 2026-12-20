@@ -263,7 +263,11 @@ export default function Roadmap({ data }) {
 
 export const pageQuery = graphql`
   query {
-    allMdx(sort: { frontmatter: { date: DESC } }, limit: 3) {
+    allMdx(
+      filter: { frontmatter: { slug: { glob: "/news/*" } } }
+      sort: { frontmatter: { date: DESC } }
+      limit: 3
+    ) {
       edges {
         node {
           id
