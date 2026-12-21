@@ -67,11 +67,11 @@ export default function Seo({ description, lang = "en", meta, title, image, chil
         crossOrigin="anonymous"
       />
       <meta name="description" content={metaDescription} />
-      <meta name="og:description" content={metaDescription} />
-      <meta name="og:title" content={documentTitle} />
-      <meta name="og:type" content="website" />
-      <meta name="og:image" content={metaImage} />
-      <meta name="og:url" content={canonicalUrl} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:title" content={documentTitle} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={metaImage} />
+      <meta property="og:url" content={canonicalUrl} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:site" content={site.siteMetadata.x_handle} />
