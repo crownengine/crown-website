@@ -162,7 +162,7 @@ export default function Footer() {
                   className="hover:text-ink"
                   rel="noreferrer"
                   target="_blank"
-                  href="https://github.com/crownengine/crown/"
+                  href="https://github.com/crownengine"
                   title="Crown Official GitHub page"
                 >
                   <FaGithub aria-label="GitHub" />

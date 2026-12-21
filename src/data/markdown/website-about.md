@@ -4,7 +4,7 @@ title: "Website about"
 noindex: true
 ---
 
-# Website Credits
+# [Website Credits](https://github.com/crownengine/crown-website)
 
 ## Design & Implementation
 
