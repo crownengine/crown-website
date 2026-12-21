@@ -50,4 +50,6 @@ export const pageQuery = graphql`
   }
 `
 
-export const Head = () => <Seo title="Crown - All News" />
+export const Head = () => (
+  <Seo title="Crown - All News" description="An archive of Crown Engine news and announcements." />
+)

@@ -19,4 +19,6 @@ export default function CookiePolicy() {
   )
 }
 
-export const Head = () => <Seo title="Cookie Policy" />
+export const Head = () => (
+  <Seo title="Cookie Policy" description="How we use cookies on our website." />
+)

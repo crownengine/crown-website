@@ -53,4 +53,6 @@ export default function About() {
   )
 }
 
-export const Head = () => <Seo title="Crown Engine Credits" />
+export const Head = () => (
+  <Seo title="Crown Engine Credits" description="The people behind Crown Engine." />
+)

@@ -20,4 +20,6 @@ export default function MediaCoverageIndex() {
   )
 }
 
-export const Head = () => <Seo title="Crown - Media Coverage" />
+export const Head = () => (
+  <Seo title="Crown - Media Coverage" description="Crown Engine in the press." />
+)
