@@ -6,6 +6,7 @@ import NewsList from "../components/news-list"
 import Clamp from "../components/clamp.jsx"
 import Seo from "../components/seo"
 import { demos } from "../data/demos"
+import editorImage from "../images/index/crown-editor.png"
 import { graphql, Link } from "gatsby"
 import { FaPlay, FaSquareRss } from "react-icons/fa6"
 
@@ -143,6 +144,10 @@ export const data = graphql`
   }
 `
 
-export const Head = () => {
-  return <Seo title="A Game Engine Built for Fast Iteration" description={description} />
-}
+export const Head = () => (
+  <Seo
+    title="A Game Engine Built for Fast Iteration"
+    description={description}
+    image={editorImage}
+  />
+)

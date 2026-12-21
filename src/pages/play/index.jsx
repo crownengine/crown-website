@@ -37,5 +37,6 @@ export const Head = () => (
   <Seo
     title="Play"
     description="Play a selection of interactive demos without leaving the browser."
+    image={demos[0].src}
   />
 )
