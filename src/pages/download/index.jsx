@@ -1,7 +1,7 @@
 import { Link } from "gatsby"
 import { OutboundLink } from "gatsby-plugin-google-gtag"
 import React, { useEffect, useState } from "react"
-import { FaAndroid, FaApple, FaCode, FaLinux, FaWindows } from "react-icons/fa6"
+import { FaAndroid, FaApple, FaChevronDown, FaCode, FaLinux, FaWindows } from "react-icons/fa6"
 import Layout from "../../components/layout"
 import Clamp from "../../components/clamp"
 import DownloadMenu from "../../components/download-menu"
@@ -280,45 +280,53 @@ export default function Download() {
             </div>
 
             {/* All Versions */}
-            <div className="widget container mx-auto mb-4 flex w-11/12 flex-col space-y-2 px-4 py-4 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
-              <h2 className="text-lead text-center mb-4 leading-tight font-semibold text-inverse">
-                Other Platforms and Versions
-              </h2>
-              {downloadEntries()}
-              {listSeparator()}
-              {
-                <OutboundLink
-                  rel="noreferrer"
-                  target="_blank"
-                  href={Releases.tarball_url}
-                  onClick={() => trackSourceDownload(Releases.tarball_url, "tar.gz")}
-                >
-                  <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
-                    <div className="mr-2 flex-none w-6 h-6 text-muted">
-                      <FaCode aria-hidden="true" />
+            <details className="widget group container mx-auto mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
+              <summary className="cursor-pointer list-none p-4 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
+                <h2 className="flex items-center justify-center gap-2 text-lead leading-tight font-semibold">
+                  Other Platforms and Versions
+                  <FaChevronDown
+                    aria-hidden="true"
+                    className="shrink-0 text-small group-open:rotate-180"
+                  />
+                </h2>
+              </summary>
+              <div className="flex flex-col space-y-2 px-4 pb-4">
+                {downloadEntries()}
+                {listSeparator()}
+                {
+                  <OutboundLink
+                    rel="noreferrer"
+                    target="_blank"
+                    href={Releases.tarball_url}
+                    onClick={() => trackSourceDownload(Releases.tarball_url, "tar.gz")}
+                  >
+                    <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
+                      <div className="mr-2 flex-none w-6 h-6 text-muted">
+                        <FaCode aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 text-left">Source Code</div>
+                      <div className="flex-1 text-right">{getPackageType("gz")}</div>
                     </div>
-                    <div className="flex-1 text-left">Source Code</div>
-                    <div className="flex-1 text-right">{getPackageType("gz")}</div>
-                  </div>
-                </OutboundLink>
-              }
-              {
-                <OutboundLink
-                  rel="noreferrer"
-                  target="_blank"
-                  href={Releases.zipball_url}
-                  onClick={() => trackSourceDownload(Releases.zipball_url, "zip")}
-                >
-                  <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
-                    <div className="mr-2 flex-none w-6 h-6 text-muted">
-                      <FaCode aria-hidden="true" />
+                  </OutboundLink>
+                }
+                {
+                  <OutboundLink
+                    rel="noreferrer"
+                    target="_blank"
+                    href={Releases.zipball_url}
+                    onClick={() => trackSourceDownload(Releases.zipball_url, "zip")}
+                  >
+                    <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
+                      <div className="mr-2 flex-none w-6 h-6 text-muted">
+                        <FaCode aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 text-left">Source Code</div>
+                      <div className="flex-1 text-right">{getPackageType("zip")}</div>
                     </div>
-                    <div className="flex-1 text-left">Source Code</div>
-                    <div className="flex-1 text-right">{getPackageType("zip")}</div>
-                  </div>
-                </OutboundLink>
-              }
-            </div>
+                  </OutboundLink>
+                }
+              </div>
+            </details>
 
             <p className="text-body text-center mb-24 leading-tight font-semibold text-inverse">
               Looking for{" "}
