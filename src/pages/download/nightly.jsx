@@ -7,7 +7,7 @@ import DownloadMenu from "../../components/download-menu"
 import FadeIn from "../../components/fade-in"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
-import { getPackageType } from "../../utils/download"
+import { getPackageType, trackDownload } from "../../utils/download"
 
 const nightly_files = require.context("../../data/download", false, /^\.\/unstable-.+\.json$/)
 const releases = nightly_files
@@ -159,6 +159,9 @@ export default function Nightly() {
                                       className="font-semibold underline hover:text-brand-hover"
                                       href={asset.browser_download_url}
                                       title={asset.name}
+                                      onClick={() =>
+                                        trackDownload(asset, asset.os, asset.version, "nightly")
+                                      }
                                     >
                                       Crown {asset.version}
                                     </OutboundLink>

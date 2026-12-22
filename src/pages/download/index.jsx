@@ -7,7 +7,13 @@ import Clamp from "../../components/clamp"
 import DownloadMenu from "../../components/download-menu"
 import Seo from "../../components/seo"
 import Releases from "../../data/download/releases.json"
-import { getPackageType } from "../../utils/download"
+import { getPackageType, trackDownload } from "../../utils/download"
+
+function trackSourceDownload(url, extension) {
+  const version = Releases.tag_name.replace(/^v/, "")
+  const name = `crown-${version}.${extension}`
+  trackDownload({ name, browser_download_url: url }, "source", version, "stable")
+}
 
 const platformIcons = {
   Android: FaAndroid,
@@ -281,7 +287,12 @@ export default function Download() {
               {downloadEntries()}
               {listSeparator()}
               {
-                <OutboundLink rel="noreferrer" target="_blank" href={Releases.tarball_url}>
+                <OutboundLink
+                  rel="noreferrer"
+                  target="_blank"
+                  href={Releases.tarball_url}
+                  onClick={() => trackSourceDownload(Releases.tarball_url, "tar.gz")}
+                >
                   <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
                     <div className="mr-2 flex-none w-6 h-6 text-muted">
                       <FaCode aria-hidden="true" />
@@ -292,7 +303,12 @@ export default function Download() {
                 </OutboundLink>
               }
               {
-                <OutboundLink rel="noreferrer" target="_blank" href={Releases.zipball_url}>
+                <OutboundLink
+                  rel="noreferrer"
+                  target="_blank"
+                  href={Releases.zipball_url}
+                  onClick={() => trackSourceDownload(Releases.zipball_url, "zip")}
+                >
                   <div className="flex flex-row px-4 py-2 text-left transition-colors hover:text-brand-hover">
                     <div className="mr-2 flex-none w-6 h-6 text-muted">
                       <FaCode aria-hidden="true" />

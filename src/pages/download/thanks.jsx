@@ -1,14 +1,24 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import Clamp from "../../components/clamp"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
 import DonationBox from "../../components/donation-box"
 import StatsBanner from "../../components/stats-banner"
+import Releases from "../../data/download/releases.json"
+import { trackDownload } from "../../utils/download"
 
 const RELEASES_URL = "https://github.com/crownengine/crown/releases"
 
+function trackStableDownload(url) {
+  const asset = Releases.assets.find(asset => asset.browser_download_url === url)
+  if (!asset || asset.name.endsWith(".sha256")) return
+
+  trackDownload(asset, asset.name.split("-")[2], Releases.tag_name.replace(/^v/, ""), "stable")
+}
+
 export default function Thanks() {
   const [download_url, setDownloadUrl] = useState()
+  const timer = useRef()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -20,11 +30,12 @@ export default function Thanks() {
 
     setDownloadUrl(next_download_url)
 
-    const timer = setTimeout(() => {
+    timer.current = setTimeout(() => {
+      trackStableDownload(next_download_url)
       window.location.assign(next_download_url)
     }, 400)
 
-    return () => clearTimeout(timer)
+    return () => clearTimeout(timer.current)
   }, [])
 
   return (
@@ -35,7 +46,14 @@ export default function Thanks() {
             <div className="w-full max-w-2xl mx-auto">
               <p className="mt-28 text-lead text-inverse-muted">
                 Your download will start soon. If it didn't, click here to start it{" "}
-                <a className="underline" href={download_url || RELEASES_URL}>
+                <a
+                  className="underline"
+                  href={download_url || RELEASES_URL}
+                  onClick={() => {
+                    clearTimeout(timer.current)
+                    trackStableDownload(download_url)
+                  }}
+                >
                   manually
                 </a>
                 .
