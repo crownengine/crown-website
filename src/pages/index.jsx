@@ -58,7 +58,7 @@ export default function Home({ data }) {
                 variant="overlay"
                 sectionClassName="lg:h-full"
                 listClassName="flex flex-col gap-4 lg:h-full"
-                itemClassName="lg:flex-none"
+                itemClassName="max-lg:[&:nth-child(n+3)]:hidden lg:flex-none"
                 linkClassName="block h-full"
               />
             </div>
