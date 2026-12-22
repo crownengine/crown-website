@@ -7,11 +7,28 @@ import Clamp from "../components/clamp.jsx"
 import Seo from "../components/seo"
 import { demos } from "../data/demos"
 import editorImage from "../images/index/crown-editor.png"
+import discordImage from "../images/index/discord.webp"
+import manualImage from "../images/index/manual.webp"
 import { graphql, Link } from "gatsby"
 import { FaPlay, FaSquareRss } from "react-icons/fa6"
 
 const description =
   "A high-performance, cross-platform game engine designed for fast iteration, creative freedom and complete control."
+
+const resources = [
+  {
+    description: "Learn how to use Crown to build awesome games.",
+    image: manualImage,
+    action: "Start Learning",
+    href: "https://docs.crownengine.org",
+  },
+  {
+    description: "Share your work, get answers and receive feedback.",
+    image: discordImage,
+    action: "Join Now",
+    href: "https://discord.gg/invite/CeXVWCT",
+  },
+]
 
 export default function Home({ data }) {
   return (
@@ -62,6 +79,38 @@ export default function Home({ data }) {
                 linkClassName="block h-full"
               />
             </div>
+          </div>
+        </section>
+
+        <section className="mb-16 px-4" aria-labelledby="learn-and-discuss">
+          <h2 id="learn-and-discuss" className="mb-6 text-title font-bold text-ink">
+            Learn and Discuss
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {resources.map(({ description, image, action, href }) => (
+              <article key={href} className="widget flex flex-col overflow-hidden">
+                <div className="overflow-hidden">
+                  <img
+                    src={image}
+                    alt=""
+                    width={1200}
+                    height={480}
+                    className="w-full motion-safe:transition-transform motion-safe:hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col items-start p-6">
+                  <p className="mb-5 text-lead text-ink">{description}</p>
+                  <a
+                    className="button button-primary mt-auto"
+                    href={href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {action}
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
