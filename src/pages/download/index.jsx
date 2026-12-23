@@ -9,6 +9,29 @@ import DownloadMenu from "../../components/download-menu"
 import Seo from "../../components/seo"
 import Releases from "../../data/download/releases.json"
 import { getPackageType, trackDownload } from "../../utils/download"
+import { particle } from "./particles.module.css"
+
+const particles = Array.from({ length: 30 }, (_, i) => {
+  const inset = 4 + ((i * 13) % 31)
+  const size = 1 + ((i * 7) % 5) * 0.5
+  const duration = 12 + ((i * 7) % 13)
+
+  return (
+    <span
+      key={i}
+      className={`${particle} ${i % 3 === 0 ? "bg-ink" : "bg-brand"} ${i >= 12 ? "hidden md:block" : ""}`}
+      style={{
+        left: `${i % 2 === 0 ? inset : 100 - inset}%`,
+        top: `${14 + ((i * 37) % 85)}%`,
+        width: size,
+        height: size,
+        animationDuration: `${duration}s`,
+        animationDelay: `-${(i * 3.71) % duration}s`,
+        "--drift": `${((i * 17) % 41) - 20}px`,
+      }}
+    />
+  )
+})
 
 function trackSourceDownload(url, extension) {
   const version = Releases.tag_name.replace(/^v/, "")
@@ -227,12 +250,21 @@ export default function Download({ data }) {
 
   return (
     <Layout>
-      <div className="bg-gradient-to-b from-deepest to-dark">
+      <div className="overflow-x-clip bg-gradient-to-b from-deepest to-dark">
         <DownloadMenu />
         <Clamp>
           <section className="py-24 px-4 text-center" data-nosnippet>
-            <div className="w-full max-w-2xl mx-auto">
-              <h1 className="mb-4 mt-2 text-center text-[min(8vw,3.5rem)] leading-none font-bold text-ink">
+            <div className="relative isolate w-full max-w-2xl mx-auto">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -bottom-16 left-1/2 -z-10 w-screen max-w-6xl -translate-x-1/2 overflow-hidden text-brand/10"
+                style={{
+                  backgroundImage: "radial-gradient(ellipse 50% 100% at top, currentColor, transparent)",
+                }}
+              >
+                {particles}
+              </div>
+              <h1 className="mb-4 pt-2 text-center text-[min(8vw,3.5rem)] leading-none font-bold text-ink">
                 Let Your Game Begin
               </h1>
               <p className="mb-12 text-lead text-muted">

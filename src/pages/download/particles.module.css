@@ -1,0 +1,26 @@
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  45% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(var(--drift), -64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none;
+  }
+}
