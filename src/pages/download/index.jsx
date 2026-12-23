@@ -1,4 +1,5 @@
-import { Link } from "gatsby"
+import { graphql, Link } from "gatsby"
+import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import { OutboundLink } from "gatsby-plugin-google-gtag"
 import React, { useEffect, useState } from "react"
 import { FaAndroid, FaApple, FaChevronDown, FaCode, FaLinux, FaWindows } from "react-icons/fa6"
@@ -32,7 +33,9 @@ function releaseNewsPath(version) {
   return `/news/crown-${major}-${minor}`
 }
 
-export default function Download() {
+export default function Download({ data }) {
+  const [latest] = data.allMdx.nodes
+  const image = getImage(latest?.frontmatter.image)
   const [crown_version, setCrownVersion] = useState(Releases.tag_name)
   const [crown_download_url, setCrownDownloadUrl] = useState()
   const [crown_package_type, setCrownPackageType] = useState()
@@ -334,7 +337,7 @@ export default function Download() {
               </div>
             </details>
 
-            <p className="text-body text-center mb-24 leading-tight font-semibold text-inverse">
+            <p className="text-body text-center mb-36 leading-tight font-semibold text-inverse">
               Looking for{" "}
               <a
                 className="text-inverse underline font-bold"
@@ -346,12 +349,56 @@ export default function Download() {
               </a>
               ?
             </p>
+
+            {latest && (
+              <article className="mx-auto grid max-w-5xl items-center gap-8 text-left md:grid-cols-2 lg:gap-12">
+                {image && (
+                  <div className="overflow-hidden rounded-widget">
+                    <GatsbyImage image={image} alt={latest.frontmatter.title} className="w-full" />
+                  </div>
+                )}
+                <div className={image ? "" : "md:col-span-2"}>
+                  <p className="mb-2 text-small text-muted">{latest.frontmatter.date}</p>
+                  <h2 className="mb-4 text-title font-bold text-ink">
+                    {latest.frontmatter.title}
+                  </h2>
+                  <p className="mb-6 text-lead text-muted">{latest.excerpt}</p>
+                  <Link className="button button-secondary" to={latest.frontmatter.slug}>
+                    View Latest News
+                  </Link>
+                </div>
+              </article>
+            )}
           </section>
         </Clamp>
       </div>
     </Layout>
   )
 }
+
+export const pageQuery = graphql`
+  query {
+    allMdx(
+      filter: { frontmatter: { slug: { glob: "/news/*" } } }
+      sort: { frontmatter: { date: DESC } }
+      limit: 1
+    ) {
+      nodes {
+        frontmatter {
+          date(formatString: "MMMM DD, YYYY")
+          slug
+          title
+          image {
+            childImageSharp {
+              gatsbyImageData(quality: 90, width: 960, placeholder: DOMINANT_COLOR)
+            }
+          }
+        }
+        excerpt(pruneLength: 120)
+      }
+    }
+  }
+`
 
 export const Head = () => (
   <Seo
