@@ -11,7 +11,7 @@ import Releases from "../../data/download/releases.json"
 import { getPackageType, trackDownload } from "../../utils/download"
 import { particle } from "./particles.module.css"
 
-const particles = Array.from({ length: 30 }, (_, i) => {
+const particles = Array.from({ length: 40 }, (_, i) => {
   const inset = 4 + ((i * 13) % 31)
   const size = 1 + ((i * 7) % 5) * 0.5
   const duration = 12 + ((i * 7) % 13)
@@ -19,7 +19,7 @@ const particles = Array.from({ length: 30 }, (_, i) => {
   return (
     <span
       key={i}
-      className={`${particle} ${i % 3 === 0 ? "bg-ink" : "bg-brand"} ${i >= 12 ? "hidden md:block" : ""}`}
+      className={`${particle} ${i % 3 === 0 ? "bg-ink" : "bg-brand"} ${i >= 25 ? "hidden md:block" : ""}`}
       style={{
         left: `${i % 2 === 0 ? inset : 100 - inset}%`,
         top: `${14 + ((i * 37) % 85)}%`,
