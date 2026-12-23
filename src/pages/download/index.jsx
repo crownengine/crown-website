@@ -257,7 +257,7 @@ export default function Download({ data }) {
             <div className="relative isolate w-full max-w-2xl mx-auto">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -bottom-16 left-1/2 -z-10 w-screen max-w-6xl -translate-x-1/2 overflow-hidden text-brand/10"
+                className="pointer-events-none absolute -top-24 -bottom-24 left-1/2 -z-10 w-screen max-w-6xl -translate-x-1/2 overflow-hidden text-brand/10"
                 style={{
                   backgroundImage: "radial-gradient(ellipse 50% 100% at top, currentColor, transparent)",
                 }}
@@ -321,7 +321,7 @@ export default function Download({ data }) {
             </div>
 
             {/* All Versions */}
-            <details className="widget group container mx-auto mt-16 mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
+            <details className="widget group container mx-auto mt-24 mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
               <summary className="cursor-pointer list-none px-4 py-2 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
                 <h2 className="flex items-center justify-center gap-2 text-body font-semibold">
                   Other Platforms and Formats
