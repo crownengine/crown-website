@@ -287,7 +287,7 @@ export default function Download({ data }) {
               </div>
 
               <div className="mb-6">
-                <div className="flex flex-wrap justify-center gap-x-2 text-lead">
+                <div className="flex flex-wrap justify-center gap-x-2 text-body">
                   {crown_download_url && (
                     <span className="flex gap-x-2 text-inverse">
                       <span>
