@@ -228,7 +228,7 @@ export default function Download() {
         <DownloadMenu />
         <Clamp>
           <section className="py-24 px-4 text-center" data-nosnippet>
-            <div className="w-full max-w-2xl mx-auto mb-32">
+            <div className="w-full max-w-2xl mx-auto">
               <h1 className="mb-4 mt-2 text-center text-[min(8vw,3.5rem)] leading-none font-bold text-ink">
                 Let Your Game Begin
               </h1>
@@ -248,7 +248,7 @@ export default function Download() {
                 )}
               </div>
 
-              <div className="mb-10">
+              <div className="mb-6">
                 <div className="flex flex-wrap justify-center gap-x-2 text-lead">
                   {crown_download_url && (
                     <span className="flex gap-x-2 text-inverse">
@@ -283,8 +283,8 @@ export default function Download() {
             </div>
 
             {/* All Versions */}
-            <details className="widget group container mx-auto mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
-              <summary className="cursor-pointer list-none p-4 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
+            <details className="widget group container mx-auto mt-16 mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
+              <summary className="cursor-pointer list-none px-4 py-2 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
                 <h2 className="flex items-center justify-center gap-2 text-lead leading-tight font-semibold">
                   Other Platforms and Formats
                   <FaChevronDown
