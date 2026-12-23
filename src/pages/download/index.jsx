@@ -238,11 +238,14 @@ export default function Download() {
 
               <div className="text-lead">
                 {crown_download_url ? (
-                  <Link className="button button-primary mb-2" to={thanksPath(crown_download_url)}>
+                  <Link
+                    className="button button-primary mb-2 text-lead leading-tight"
+                    to={thanksPath(crown_download_url)}
+                  >
                     Download Crown {crown_version}
                   </Link>
                 ) : (
-                  <span className="button mb-2 cursor-not-allowed bg-cool-horizon-950 text-cool-horizon-500">
+                  <span className="button mb-2 text-lead leading-tight cursor-not-allowed bg-cool-horizon-950 text-cool-horizon-500">
                     Download Crown {crown_version}
                   </span>
                 )}
@@ -285,7 +288,7 @@ export default function Download() {
             {/* All Versions */}
             <details className="widget group container mx-auto mt-16 mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
               <summary className="cursor-pointer list-none px-4 py-2 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
-                <h2 className="flex items-center justify-center gap-2 text-lead leading-tight font-semibold">
+                <h2 className="flex items-center justify-center gap-2 text-body font-semibold">
                   Other Platforms and Formats
                   <FaChevronDown
                     aria-hidden="true"
