@@ -229,10 +229,10 @@ export default function Download() {
         <Clamp>
           <section className="py-24 px-4 text-center" data-nosnippet>
             <div className="w-full max-w-2xl mx-auto mb-32">
-              <h1 className="mb-4 mt-2 text-center text-display font-bold text-ink">
+              <h1 className="mb-4 mt-2 text-center text-[min(8vw,3.5rem)] leading-none font-bold text-ink">
                 Let Your Game Begin
               </h1>
-              <p className="mb-12 text-lead text-ink">
+              <p className="mb-12 text-lead text-muted">
                 Crown is an open-source game engine with a visual editor and Lua scripting.
               </p>
 
