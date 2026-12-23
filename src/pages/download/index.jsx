@@ -283,7 +283,7 @@ export default function Download() {
             <details className="widget group container mx-auto mb-4 w-11/12 font-bold text-inverse sm:w-9/12 md:w-8/12 xl:w-6/12">
               <summary className="cursor-pointer list-none p-4 transition-colors hover:text-brand-hover [&::-webkit-details-marker]:hidden">
                 <h2 className="flex items-center justify-center gap-2 text-lead leading-tight font-semibold">
-                  Other Platforms and Versions
+                  Other Platforms and Formats
                   <FaChevronDown
                     aria-hidden="true"
                     className="shrink-0 text-small group-open:rotate-180"
