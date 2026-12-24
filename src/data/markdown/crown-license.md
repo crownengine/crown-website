@@ -1,35 +1,27 @@
 ---
 slug: "/crown-license"
-title: "Crown license"
+title: "End User License Agreement"
 noindex: true
 ---
 
-# License
+# End User License Agreement
 
-## Crown
+Crown Engine is free and open-source software distributed by The Crown Foundation.
 
-Crown is released under the [MIT](https://spdx.org/licenses/MIT.html) License.
+Crown Engine is provided under the following open-source licenses.
 
-Crown uses a number of third-party libraries. Most of them are licensed under
-the [MIT](https://spdx.org/licenses/MIT.html) or [BSD
-2-clause](https://spdx.org/licenses/BSD-2-Clause.html), others use
-[Zlib](https://spdx.org/licenses/Zlib.html) license or the [FreeType Project
-License](https://spdx.org/licenses/FTL.html).
+- **Crown Runtime** — MIT License.
+- **Crown Tools** — GNU General Public License version 3 or later (GPL-3.0-or-later).
+- **Third-party components** — Their respective licenses.
 
-<br />
+You may download and use Crown Engine free of charge for personal and commercial
+purposes. No registration, subscription or payment is required.
 
-## Your Game or Application
+Your rights to use, modify and redistribute each component are governed by its
+respective license.
 
-What you create with Crown is your sole property. All the data (textures,
-models, materials, levels etc.) and code you produce (including data and code
-that Crown outputs) is free for you to use as you like.
+This agreement introduces no additional restrictions beyond those established by
+the applicable open-source licenses.
 
-This means that Crown can be used by individuals or organizations - no matter
-how big - to make commercial games and applications without any restriction.
-
-<br />
-
-## License details
-
-Details regarding the license(s) can be found in the [Crown
-Manual](https://docs.crownengine.org/html/latest/copyright.html#license).
+The complete license texts and third-party licensing information are available
+in the [Crown Manual](https://docs.crownengine.org/html/latest/copyright.html).

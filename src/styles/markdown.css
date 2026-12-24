@@ -3,7 +3,7 @@
 }
 
 .markdown h1 {
-  @apply mb-12 text-display font-bold text-ink;
+  @apply mb-12 text-left text-display font-bold text-ink;
 }
 
 .markdown h2 {
@@ -20,4 +20,8 @@
 
 .markdown p {
   @apply mb-4 text-ink;
+}
+
+.markdown ul {
+  @apply mb-4 list-disc pl-6 text-left;
 }

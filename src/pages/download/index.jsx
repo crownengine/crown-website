@@ -305,15 +305,19 @@ export default function Download({ data }) {
                       </a>
                     </span>
                   )}
-                  <span className="flex gap-x-2 max-[399px]:basis-full max-[399px]:justify-center">
+                  <span className="flex gap-x-2 max-[499px]:basis-full max-[499px]:justify-center">
                     {crown_download_url && (
-                      <span className="text-inverse max-[399px]:hidden">•</span>
+                      <span className="text-inverse max-[499px]:hidden">•</span>
                     )}
                     <Link
                       className="text-inverse underline font-bold"
                       to={releaseNewsPath(crown_version)}
                     >
                       What's New?
+                    </Link>
+                    <span className="text-inverse">•</span>
+                    <Link className="text-inverse underline font-bold" to="/crown-license">
+                      License
                     </Link>
                   </span>
                 </div>
