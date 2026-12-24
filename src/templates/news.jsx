@@ -114,7 +114,10 @@ export const query = graphql`
         showcase
         title_image
         image_alt
+        author
         date(formatString: "MMMM DD, YYYY")
+        published: date(formatString: "YYYY-MM-DD")
+        modified(formatString: "YYYY-MM-DD")
         image {
           childImageSharp {
             gatsbyImageData(width: 1280, placeholder: BLURRED)
@@ -127,8 +130,19 @@ export const query = graphql`
 `
 
 export const Head = ({ data }) => {
-  const title = data.mdx.frontmatter.title
-  const excerpt = data.mdx.excerpt
-  const image = getSrc(data.mdx.frontmatter.image)
-  return <Seo title={title} description={excerpt} image={image} />
+  const { title, author, published, modified, image } = data.mdx.frontmatter
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    author: { "@type": "Person", name: author },
+    datePublished: published,
+    dateModified: modified || published,
+  }
+
+  return (
+    <Seo title={title} description={data.mdx.excerpt} image={getSrc(image)}>
+      <script type="application/ld+json">{JSON.stringify(article)}</script>
+    </Seo>
+  )
 }
