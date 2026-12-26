@@ -199,7 +199,6 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "", compa
     </select>
   )
 
-  const inactiveAmount = compact ? "border-ink/10 bg-panel hover:bg-silver-700" : "button-secondary"
   const amountGrid = `grid grid-cols-3 ${compact ? "gap-2 sm:gap-3" : "gap-4"}`
 
   return (
@@ -241,7 +240,7 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "", compa
             key={amount}
             aria-pressed={selectedAmount[frequency] === amount}
             className={`button w-full px-1 ${
-              selectedAmount[frequency] === amount ? "button-primary" : inactiveAmount
+              selectedAmount[frequency] === amount ? "button-primary" : "button-secondary"
             }`}
             onClick={() => handlePresetClick(amount)}
           >
