@@ -30,6 +30,9 @@ export default function Footer() {
                 <Link className="hover:text-ink" to="/download">
                   Latest Crown
                 </Link>
+                <Link className="hover:text-ink" to="/crown-license">
+                  EULA
+                </Link>
                 <a
                   className="hover:text-ink"
                   rel="noreferrer"
@@ -54,9 +57,6 @@ export default function Footer() {
                 >
                   Changelog
                 </a>
-                <Link className="hover:text-ink" to="/crown-license">
-                  License
-                </Link>
               </div>
             </nav>
           </div>
