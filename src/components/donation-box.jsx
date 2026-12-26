@@ -42,7 +42,7 @@ const membershipTiers = {
   },
 }
 
-const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => {
+const DonationBox = ({ frequency: propFreq, initialAmount, className = "", compact = false }) => {
   const [frequency, setFrequency] = useState(propFreq || "one-time")
   const [selectedAmount, setSelectedAmount] = useState({
     "one-time": propFreq === "one-time" ? initialAmount : 100,
@@ -186,31 +186,45 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => 
     }
   }
 
+  const currencySelector = (
+    <select
+      aria-label="Donation currency"
+      className={compact ? "control px-2" : "control"}
+      value={currency}
+      onChange={e => setCurrency(e.target.value)}
+    >
+      <option value="EUR">EUR</option>
+      <option value="USD">USD</option>
+      <option value="BTC">BTC</option>
+    </select>
+  )
+
+  const inactiveAmount = compact ? "border-ink/10 bg-panel hover:bg-silver-700" : "button-secondary"
+  const amountGrid = `grid grid-cols-3 ${compact ? "gap-2 sm:gap-3" : "gap-4"}`
+
   return (
-    <div className={`widget p-6 ${className}`.trim()}>
-      {/* Frequency Toggle */}
-      <div className="mb-6 flex justify-center overflow-hidden rounded-widget border border-ink/5">
-        <button
-          className={`button-segment ${
-            frequency === "monthly"
-              ? "bg-cool-horizon-600 text-cool-horizon-50"
-              : "bg-cool-horizon-950 text-brand"
-          }`}
-          onClick={() => setFrequency("monthly")}
-          disabled={currency === "BTC"}
-        >
-          Monthly
-        </button>
-        <button
-          className={`button-segment ${
-            frequency === "one-time"
-              ? "bg-cool-horizon-600 text-cool-horizon-50"
-              : "bg-cool-horizon-950 text-brand"
-          }`}
-          onClick={() => setFrequency("one-time")}
-        >
-          One-time
-        </button>
+    <div className={`widget ${compact ? "p-4 sm:p-6" : "p-6"} ${className}`.trim()}>
+      <div className={compact ? "mb-5 flex flex-wrap gap-2 sm:gap-3" : "mb-6"}>
+        <div className="flex flex-1 overflow-hidden rounded-widget border border-ink/5">
+          {["monthly", "one-time"].map(option => (
+            <button
+              key={option}
+              aria-pressed={frequency === option}
+              className={`button-segment whitespace-nowrap focus-visible:outline-offset-[-2px] ${
+                compact ? "px-1 max-sm:text-small" : ""
+              } ${
+                frequency === option
+                  ? "bg-cool-horizon-600 text-cool-horizon-50"
+                  : "bg-cool-horizon-950 text-brand"
+              }`}
+              onClick={() => setFrequency(option)}
+              disabled={currency === "BTC" && option === "monthly"}
+            >
+              {option === "monthly" ? "Monthly" : "One-time"}
+            </button>
+          ))}
+        </div>
+        {compact && currencySelector}
       </div>
 
       {currency === "BTC" && (
@@ -221,12 +235,13 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => 
       )}
 
       {/* Preset Amount Buttons */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className={`${amountGrid} ${compact ? "mb-5" : "mb-6"}`}>
         {amounts[frequency].map(amount => (
           <button
             key={amount}
-            className={`button w-full ${
-              selectedAmount[frequency] === amount ? "button-primary" : "button-secondary"
+            aria-pressed={selectedAmount[frequency] === amount}
+            className={`button w-full px-1 ${
+              selectedAmount[frequency] === amount ? "button-primary" : inactiveAmount
             }`}
             onClick={() => handlePresetClick(amount)}
           >
@@ -266,7 +281,7 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => 
         </div>
       )}
 
-      {frequency === "one-time" && membershipTiers[selectedAmount.monthly] && (
+      {!compact && frequency === "one-time" && membershipTiers[selectedAmount.monthly] && (
         <div className="mb-6">
           {/* Title */}
           <h3 className="text-lead text-ink mb-3">
@@ -277,25 +292,21 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => 
 
       {/* Custom Amount and Donate Button for One-time */}
       {frequency === "one-time" && (
-        <div className="mb-6 grid grid-cols-3 gap-4">
+        <div className={amountGrid}>
           {/* Custom Amount Field */}
-          <div className="col-span-1 relative">
-            <span className="absolute left-4 top-2/4 transform -translate-y-2/4 font-semibold text-muted">
+          <div className="relative min-w-0">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 font-semibold text-muted sm:left-4">
               {currencySymbols[currency]}
             </span>
             <input
-              type="text" // Use text to allow any input
-              className="control w-full pl-8 text-center font-semibold text-brand"
+              type="text"
+              inputMode="numeric"
+              aria-label="Donation amount"
+              aria-invalid={!isCustomAmountValid}
+              className="control w-full pl-5 pr-1 text-center font-semibold text-brand sm:pl-8 sm:pr-2"
               value={customAmount}
               onChange={handleCustomAmountChange}
             />
-            {!isCustomAmountValid && (
-              <div className="absolute top-12 left-0 w-full text-small text-danger">
-                <span className="inline-block rounded-widget bg-deepest p-2 text-inverse">
-                  Please enter a value between 1 and 10000.
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Donate Button */}
@@ -308,28 +319,22 @@ const DonationBox = ({ frequency: propFreq, initialAmount, className = "" }) => 
               Donate <FaHeart className="ml-2 inline" aria-hidden="true" />
             </button>
           </div>
+          {!isCustomAmountValid && (
+            <p role="alert" className="col-span-full text-small text-danger">
+              Enter a whole number between 1 and 10,000.
+            </p>
+          )}
         </div>
       )}
 
       {/* Donate Button for Monthly */}
       {frequency === "monthly" && (
-        <div className="mb-6 grid grid-cols-3 gap-4">
-          <div className="col-span-3">
-            <button className="button button-primary button-donate w-full" onClick={handleDonate}>
-              Donate Monthly <FaHeart className="ml-2 inline" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        <button className="button button-primary button-donate w-full" onClick={handleDonate}>
+          Donate Monthly <FaHeart className="ml-2 inline" aria-hidden="true" />
+        </button>
       )}
 
-      {/* Currency Selector */}
-      <div className="flex justify-end">
-        <select className="control" value={currency} onChange={e => setCurrency(e.target.value)}>
-          <option value="EUR">EUR</option>
-          <option value="USD">USD</option>
-          <option value="BTC">BTC</option>
-        </select>
-      </div>
+      {!compact && <div className="mt-6 flex justify-end">{currencySelector}</div>}
     </div>
   )
 }

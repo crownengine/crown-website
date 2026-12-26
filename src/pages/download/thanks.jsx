@@ -79,7 +79,7 @@ export default function Thanks() {
                 id="donation-box"
               >
                 <div className="absolute top-0 left-0 w-full">
-                  <DonationBox />
+                  <DonationBox compact />
                 </div>
               </div>
             </div>
