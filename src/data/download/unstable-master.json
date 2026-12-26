@@ -9,7 +9,7 @@
       "os": "linux",
       "architecture": "x64",
       "size": 132176376,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=12NodDvXH3Ubdf8Q9Eh7h--mDdzPPKN42"
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1AbPkH43bFr0w-zoGrSDSP8X-H_TtcPb5"
     },
     {
       "name": "crown-0.66.0-master-df909afc8-linux-x64.tar.gz",
@@ -17,8 +17,8 @@
       "commit": "df909afc81c249c380ae4846f44c82aca140590c",
       "os": "linux",
       "architecture": "x64",
-      "size": 117337606,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1ziOCDYiq6AGfIXjSvVkwYTIII3kROo9j"
+      "size": 117336770,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1DmxZCfhzAGf7UNwWOZ2w5YwhDU0F5RhO"
     },
     {
       "name": "crown-0.66.0-master-df909afc8-windows-x64.zip",
@@ -26,8 +26,8 @@
       "commit": "df909afc81c249c380ae4846f44c82aca140590c",
       "os": "windows",
       "architecture": "x64",
-      "size": 124371366,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1cbgmKBvY-_8W8TFueboy0mr6yvHPC2az"
+      "size": 124372063,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1AORmsqvUJn-2psDAQeBgRnTzDLcWs_z3"
     },
     {
       "name": "crown-0.66.0-master-df909afc8.sha256",
@@ -36,7 +36,7 @@
       "os": null,
       "architecture": null,
       "size": 340,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1pvC7MOrsrYH5yK8lEhdv1EutU6AcRQnn"
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1ivuq6UpRsNSW9fErYc25uADoXBx4gDPL"
     }
   ]
 }
