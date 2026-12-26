@@ -1,42 +1,42 @@
 {
   "branch": "gtk4",
-  "tag_name": "0.66.0-gtk4-ae294876e",
+  "tag_name": "0.66.0-gtk4-4da23ac2a",
   "assets": [
     {
-      "name": "crown-0.66.0-gtk4-ae294876e-linux-x64.AppImage",
+      "name": "crown-0.66.0-gtk4-4da23ac2a-linux-x64.AppImage",
       "version": "0.66.0",
-      "commit": "ae294876ec52ac8b5e969849b2687260c955efbc",
+      "commit": "4da23ac2a8c790883d63362ada322d5c990a701f",
       "os": "linux",
       "architecture": "x64",
-      "size": 120408568,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1GqNjOzgvA2LfvuxWQXE8ZqQ5rdOZW3ah"
+      "size": 136006136,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1g7yy87tXWYf0AsiGEiy15qpxmKPSOHWT"
     },
     {
-      "name": "crown-0.66.0-gtk4-ae294876e-linux-x64.tar.gz",
+      "name": "crown-0.66.0-gtk4-4da23ac2a-linux-x64.tar.gz",
       "version": "0.66.0",
-      "commit": "ae294876ec52ac8b5e969849b2687260c955efbc",
+      "commit": "4da23ac2a8c790883d63362ada322d5c990a701f",
       "os": "linux",
       "architecture": "x64",
-      "size": 100478606,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1XHbV0TgneeOCtTWqTGePvaIEcYiGtOeK"
+      "size": 117240540,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=11r_swpadbunNBanBhtx7VoAtvj7KN5Ma"
     },
     {
-      "name": "crown-0.66.0-gtk4-ae294876e-windows-x64.zip",
+      "name": "crown-0.66.0-gtk4-4da23ac2a-windows-x64.zip",
       "version": "0.66.0",
-      "commit": "ae294876ec52ac8b5e969849b2687260c955efbc",
+      "commit": "4da23ac2a8c790883d63362ada322d5c990a701f",
       "os": "windows",
       "architecture": "x64",
-      "size": 119511127,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1vSCyexBBbYkmRCoubfsBMEHjQVYUYQHo"
+      "size": 129263657,
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1QcfPLjTCNTM6Cdjhf_ALOVuPbkBV00lr"
     },
     {
-      "name": "crown-0.66.0-gtk4-ae294876e.sha256",
+      "name": "crown-0.66.0-gtk4-4da23ac2a.sha256",
       "version": "0.66.0",
-      "commit": "ae294876ec52ac8b5e969849b2687260c955efbc",
+      "commit": "4da23ac2a8c790883d63362ada322d5c990a701f",
       "os": null,
       "architecture": null,
       "size": 334,
-      "browser_download_url": "https://drive.google.com/uc?export=download&id=1V8gpLY3EdOA_xkHl3PrUDMGdnk8fcCTe"
+      "browser_download_url": "https://drive.google.com/uc?export=download&id=1VkeE8i_8-A4ZH9XkfNAYc1ZI7oQ6T9Rd"
     }
   ]
 }
