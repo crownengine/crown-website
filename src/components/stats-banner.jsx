@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import { Link } from "gatsby"
 
-const StatsBanner = ({ animate = false }) => {
+const StatsBanner = ({ animate = false, compact = false }) => {
   const data = useStaticQuery(graphql`
     query {
       site {
@@ -19,6 +19,9 @@ const StatsBanner = ({ animate = false }) => {
   `)
 
   const stats = data.site.siteMetadata.stats
+  const labelClass = `mt-2 block uppercase tracking-wide font-bold text-muted hover:text-inverse ${
+    compact ? "text-caption xl:text-small" : "text-body"
+  }`
   const [counters, setCounters] = useState(() =>
     animate ? stats.map(() => 0) : stats.map(stat => stat.value),
   )
@@ -63,7 +66,7 @@ const StatsBanner = ({ animate = false }) => {
 
           return (
             <div key={item.label}>
-              <div className="text-display font-bold leading-tight">
+              <div className={`font-bold leading-tight ${compact ? "text-title" : "text-display"}`}>
                 {counters[index].toLocaleString()}
                 {item.suffix || ""}
               </div>
@@ -72,15 +75,12 @@ const StatsBanner = ({ animate = false }) => {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 block uppercase tracking-wide text-body font-bold text-muted hover:text-inverse"
+                  className={labelClass}
                 >
                   {item.label}
                 </a>
               ) : (
-                <Link
-                  className="mt-2 block uppercase tracking-wide text-body font-bold text-muted hover:text-inverse"
-                  to={item.link}
-                >
+                <Link className={labelClass} to={item.link}>
                   {item.label}
                 </Link>
               )}
