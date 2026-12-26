@@ -1,3 +1,4 @@
+import { Link } from "gatsby"
 import { OutboundLink } from "gatsby-plugin-google-gtag"
 import React, { useEffect, useState } from "react"
 import { FaAndroid, FaApple, FaCode, FaLinux, FaWindows } from "react-icons/fa6"
@@ -190,6 +191,24 @@ export default function Nightly() {
                   </>
                 )}
               </div>
+
+              <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-body">
+                <OutboundLink
+                  className="font-semibold underline hover:text-brand-hover"
+                  href="https://drive.google.com/drive/folders/1brFiUV551t-MB8NlLgB6xVorSuH67t1J?usp=drive_link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View all nightly builds
+                </OutboundLink>
+                <span>
+                  Looking for{" "}
+                  <Link className="font-semibold underline hover:text-brand-hover" to="/download">
+                    stable releases
+                  </Link>
+                  ?
+                </span>
+              </p>
 
               <section
                 className="widget news-donation-glow grid grid-cols-1 md:grid-cols-2 gap-8 p-4 sm:p-8 my-48"
