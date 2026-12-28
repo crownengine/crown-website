@@ -126,7 +126,7 @@ export default function Thanks({ location }) {
 }
 
 export const Head = () => (
-  <Seo title="Thanks for downloading Crown!">
+  <Seo title="Thanks">
     <meta name="robots" content="noindex" />
   </Seo>
 )
