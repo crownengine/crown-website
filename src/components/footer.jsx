@@ -30,7 +30,7 @@ export default function Footer() {
                 <Link className="hover:text-ink" to="/download">
                   Latest Crown
                 </Link>
-                <Link className="hover:text-ink" to="/crown-license">
+                <Link className="hover:text-ink" to="/license">
                   EULA
                 </Link>
                 <a

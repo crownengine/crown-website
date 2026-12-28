@@ -15,6 +15,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           id
           frontmatter {
             slug
+            alias
             title
           }
           internal {
@@ -38,10 +39,12 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     if (node.frontmatter.slug.startsWith("/news/")) {
       news.push(node)
     } else {
-      createPage({
-        path: node.frontmatter.slug,
-        component: `${markdownTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
-      })
+      const { slug, alias } = node.frontmatter
+      const component = `${markdownTemplate}?__contentFilePath=${node.internal.contentFilePath}`
+      createPage({ path: slug, component })
+      if (alias) {
+        createPage({ path: alias, component })
+      }
     }
   }
 

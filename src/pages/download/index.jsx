@@ -316,7 +316,7 @@ export default function Download({ data }) {
                       What's New?
                     </Link>
                     <span className="text-inverse">•</span>
-                    <Link className="text-inverse underline font-bold" to="/crown-license">
+                    <Link className="text-inverse underline font-bold" to="/license">
                       EULA
                     </Link>
                   </span>

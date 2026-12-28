@@ -1,5 +1,6 @@
 ---
-slug: "/crown-license"
+slug: "/license"
+alias: "/crown-license"
 title: "End User License Agreement"
 noindex: true
 ---

@@ -193,6 +193,7 @@ module.exports = {
           `/download/nightly`,
           `/download/thanks`,
           `/fund/donate-btc`,
+          `/license`,
           `/website-about`,
         ],
       },
