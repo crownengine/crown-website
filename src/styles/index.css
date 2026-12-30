@@ -62,6 +62,54 @@ body {
     @apply rounded-widget border border-line bg-surface;
   }
 
+  /* Avoid flashing the static first slide before Gatsby applies the shuffled order. */
+  @media (scripting: enabled) {
+    .carousel[data-ready="false"] {
+      display: none;
+    }
+  }
+
+  .carousel-slide[aria-hidden="true"] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-slide {
+      --zoom: translateX(-3%) scale(1.08);
+    }
+
+    .carousel-slide[aria-hidden="false"] {
+      z-index: 1;
+      animation: carousel-pan 10s ease-in-out both;
+    }
+
+    .carousel-slide:nth-child(even) {
+      animation-direction: reverse;
+    }
+
+    /* Hold the outgoing image at its final position underneath the incoming slide. */
+    .carousel-crossfade .carousel-slide:nth-child(odd) {
+      transform: var(--zoom);
+    }
+
+    .carousel-crossfade .carousel-slide[aria-hidden="true"] {
+      transition: opacity 0s 2s;
+    }
+
+    .carousel-crossfade .carousel-slide[aria-hidden="false"] {
+      transition: opacity 2s ease-in-out;
+    }
+
+    @keyframes carousel-pan {
+      from {
+        transform: none;
+      }
+      to {
+        transform: var(--zoom);
+      }
+    }
+  }
+
   .news-donation-glow {
     animation: news-donation-glow 5s ease-in-out infinite;
   }

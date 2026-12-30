@@ -1,0 +1,17 @@
+[
+  {
+    "image": "crown-editor.png",
+    "title": "Crown Editor",
+    "author": "The Crown Foundation",
+    "href": "https://github.com/crownengine/crown/",
+    "alt": "Crown Editor showing the lighting controls for a moonlit boat scene"
+  },
+  {
+    "image": "colony-wars-fandemo.png",
+    "title": "Colony Wars Fandemo",
+    "author": "Encelade49",
+    "href": "https://encelade49.itch.io/colony-wars-fandemo",
+    "alt": "Spacecraft flying near a ringed planet",
+    "position": "20% center"
+  }
+]

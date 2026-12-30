@@ -1,6 +1,6 @@
 import { graphql, Link, useStaticQuery } from "gatsby"
-import { StaticImage } from "gatsby-plugin-image"
 import React from "react"
+import Carousel from "./carousel"
 import Clamp from "./clamp"
 import DownloadButton from "../components/download-button"
 
@@ -17,17 +17,7 @@ export default function Cta({ description }) {
 
   return (
     <div className="relative mb-16 overflow-hidden bg-deepest">
-      <StaticImage
-        className="!absolute inset-0 h-full w-full"
-        imgClassName="object-cover"
-        src="../images/index/crown-editor.png"
-        alt="Crown Editor showing the lighting controls for a moonlit boat scene"
-        loading="eager"
-        fetchPriority="high"
-        placeholder="dominantColor"
-        quality={90}
-        formats={["auto", "webp"]}
-      />
+      <Carousel />
       <Clamp>
         <div className="px-4 py-32">
           <section className="relative isolate w-fit">
